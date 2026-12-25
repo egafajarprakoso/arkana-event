@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKANA EVENT | Beautiful For Your Special Moment</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#040508',
+                        slateDeep: '#0a0d14',
+                        neonCyan: '#00f0ff',
+                        electricBlue: '#2563eb',
+                        champagne: '#d4af37',
+                        silverMeta: '#cbd5e1',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #040508;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Futuristic Animated Grid */
+        .bg-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(10, 13, 20, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(16, 20, 30, 0.78) 0%, rgba(8, 10, 15, 0.9) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.45);
+            box-shadow: 0 18px 42px -12px rgba(0, 240, 255, 0.16);
+            transform: translateY(-5px);
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.28);
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #ffffff 0%, #00f0ff 65%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #f8ecc2 0%, #d4af37 55%, #a17c1b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Blend white logo seamlessly on dark background without changing its design */
+        .logo-arkana {
+            mix-blend-mode: screen;
+            filter: brightness(1.05) contrast(1.08);
+        }
+
+        /* Filter tabs */
+        .filter-btn.active {
+            background: rgba(0, 240, 255, 0.14);
+            border-color: #00f0ff;
+            color: #00f0ff;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: scale(0.95) translateY(16px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #040508; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-neonCyan selection:text-obsidian">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 -left-40 w-[420px] h-[420px] bg-neonCyan/10 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-[480px] h-[480px] bg-electricBlue/10 rounded-full blur-[150px] animate-pulse-slow"></div>
+        <div class="absolute -bottom-40 left-1/3 w-[420px] h-[420px] bg-champagne/10 rounded-full blur-[140px] animate-pulse-slow"></div>
+    </div>
+
+    <!-- 1. STICKY GLASSMORPHISM NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Exact Attached Logo -->
+                <a href="#beranda" class="flex items-center shrink-0 group">
+                    <img src="LOGO putih with slogan.png"
+                         alt="ARKANA EVENT - Beautiful For Your Special Moment"
+                         class="h-12 md:h-14 w-auto object-contain logo-arkana transition-transform duration-300 group-hover:scale-105"
+                         onerror="this.onerror=null; this.src='https://placehold.co/220x60/040508/ffffff?text=ARKANA+EVENT';">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#beranda" class="text-white hover:text-neonCyan transition-colors">Beranda</a>
+                    <a href="#layanan" class="text-slate-300 hover:text-neonCyan transition-colors">Layanan</a>
+                    <a href="#portofolio" class="text-slate-300 hover:text-neonCyan transition-colors">Portofolio</a>
+                    <a href="#alur-kerja" class="text-slate-300 hover:text-neonCyan transition-colors">Alur Kerja</a>
+                    <a href="#tentang" class="text-slate-300 hover:text-neonCyan transition-colors">Tentang</a>
+                    <a href="#kontak" class="text-slate-300 hover:text-neonCyan transition-colors">Kontak</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden lg:flex items-center">
+                    <a href="https://wa.me/6281294491256?text=Halo%20ARKANA%20EVENT%2C%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20event."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center px-6 py-2.5 text-sm font-semibold text-obsidian bg-neonCyan rounded-full hover:scale-105 transition-all duration-300 glow-cyan">
+                        <span>Konsultasi</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1.5"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden glass border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/5">Beranda</a>
+            <a href="#layanan" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-neonCyan">Layanan</a>
+            <a href="#portofolio" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-neonCyan">Portofolio</a>
+            <a href="#alur-kerja" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-neonCyan">Alur Kerja</a>
+            <a href="#tentang" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-neonCyan">Tentang</a>
+            <a href="#kontak" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-neonCyan">Kontak</a>
+            <a href="https://wa.me/6281294491256?text=Halo%20ARKANA%20EVENT%2C%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20event."
+               target="_blank" rel="noopener noreferrer"
+               class="mt-3 block w-full text-center px-6 py-3 text-sm font-semibold text-obsidian bg-neonCyan rounded-full">
+                Konsultasi via WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden z-10">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2070&q=80"
+                 alt="Futuristic Event Production"
+                 class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/90 via-obsidian/70 to-obsidian"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-transparent to-obsidian/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-neonCyan/30 text-neonCyan text-xs font-semibold tracking-widest uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
+                    Next-Gen Event Architecture
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-6">
+                    Merancang Momen <br>
+                    <span class="text-gradient-cyan">Masa Depan</span> dengan <br>
+                    Estetika & Presisi.
+                </h1>
+
+                <p class="text-slate-300 text-base sm:text-xl leading-relaxed max-w-2xl mb-10 font-light">
+                    Solusi menyeluruh untuk kebutuhan event perusahaan maupun umum. Kami memadukan manajemen profesional, desain visual futuristik, dan produksi teknologi panggung modern.
+                    <span class="text-champagne italic font-normal">"Beautiful For Your Special Moment."</span>
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-16">
+                    <a href="https://wa.me/6281294491256?text=Halo%20ARKANA%20EVENT%2C%20saya%20ingin%20memulai%20konsultasi%20event."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center px-8 py-4 text-sm font-semibold text-obsidian bg-neonCyan rounded-full hover:scale-105 transition-all duration-300 glow-cyan">
+                        <span>Mulai Konsultasi</span>
+                        <i data-lucide="message-circle" class="w-4 h-4 ml-2"></i>
+                    </a>
+                    <a href="#layanan"
+                       class="inline-flex items-center justify-center px-8 py-4 text-sm font-semibold text-white glass border border-white/20 rounded-full hover:border-champagne hover:text-champagne transition-all duration-300">
+                        <span>Jelajahi Layanan</span>
+                        <i data-lucide="layers" class="w-4 h-4 ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. STATS BAR -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">500<span class="text-neonCyan">+</span></div>
+                    <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Event Sukses</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">120<span class="text-neonCyan">+</span></div>
+                    <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Klien Korporat</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">10<span class="text-champagne">+</span></div>
+                    <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Tahun Pengalaman</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">100<span class="text-neonCyan">%</span></div>
+                    <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Kepuasan Klien</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LAYANAN / SERVICES SECTION -->
+    <section id="layanan" class="relative py-24 z-10 border-t border-white/5 bg-slateDeep/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <div class="text-neonCyan text-xs font-semibold tracking-widest uppercase mb-3">Layanan Lengkap</div>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4">
+                    Solusi Event <span class="text-gradient-cyan">Perusahaan & Umum</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Pilih kategori di bawah untuk melihat layanan kami. Klik kartu mana saja untuk melihat detail lengkap, cakupan kerja, dan pemesanan langsung via WhatsApp.
+                </p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12 reveal" id="service-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full glass text-xs sm:text-sm font-medium text-slate-300 border border-white/10 transition-all hover:border-neonCyan/50">Semua</button>
+                <button data-filter="korporat" class="filter-btn px-5 py-2.5 rounded-full glass text-xs sm:text-sm font-medium text-slate-300 border border-white/10 transition-all hover:border-neonCyan/50">Korporat</button>
+                <button data-filter="umum" class="filter-btn px-5 py-2.5 rounded-full glass text-xs sm:text-sm font-medium text-slate-300 border border-white/10 transition-all hover:border-neonCyan/50">Umum & Publik</button>
+                <button data-filter="privat" class="filter-btn px-5 py-2.5 rounded-full glass text-xs sm:text-sm font-medium text-slate-300 border border-white/10 transition-all hover:border-neonCyan/50">Pernikahan & Privat</button>
+                <button data-filter="produksi" class="filter-btn px-5 py-2.5 rounded-full glass text-xs sm:text-sm font-medium text-slate-300 border border-white/10 transition-all hover:border-neonCyan/50">Produksi & Teknologi</button>
+            </div>
+
+            <!-- Service Cards Grid (12 Categories injected via JS) -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 5. PORTOFOLIO / FEATURED EVENTS SHOWCASE -->
+    <section id="portofolio" class="relative py-24 z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <div class="text-champagne text-xs font-semibold tracking-widest uppercase mb-3">Portofolio Unggulan</div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white">
+                        Karya & <span class="text-gradient-gold">Showcase</span> Kami
+                    </h2>
+                </div>
+                <p class="text-slate-400 max-w-md text-sm sm:text-base">
+                    Dokumentasi berbagai acara skala Jabodetabek hingga Nasional yang telah kami wujudkan bersama klien terpercaya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative rounded-2xl overflow-hidden glass border border-white/10 h-80 reveal">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80" alt="Tech Summit" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent p-6 flex flex-col justify-end">
+                        <span class="inline-block w-fit px-2.5 py-1 rounded-full bg-neonCyan/20 text-neonCyan text-[10px] font-semibold uppercase tracking-wider mb-2">Corporate Summit</span>
+                        <h3 class="font-display text-xl font-bold text-white">Nusantara Future Tech Summit</h3>
+                        <p class="text-slate-300 text-xs mt-1">Jakarta • 3.500+ Peserta & LED Stage 270°</p>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden glass border border-white/10 h-80 reveal">
+                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=80" alt="Music Festival" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent p-6 flex flex-col justify-end">
+                        <span class="inline-block w-fit px-2.5 py-1 rounded-full bg-neonCyan/20 text-neonCyan text-[10px] font-semibold uppercase tracking-wider mb-2">Festival & Concert</span>
+                        <h3 class="font-display text-xl font-bold text-white">Neon Resonance Music Fest</h3>
+                        <p class="text-slate-300 text-xs mt-1">Bandung • 12.000 Penonton & Laser Show</p>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden glass border border-white/10 h-80 reveal">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80" alt="Luxury Wedding" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent p-6 flex flex-col justify-end">
+                        <span class="inline-block w-fit px-2.5 py-1 rounded-full bg-champagne/20 text-champagne text-[10px] font-semibold uppercase tracking-wider mb-2">Luxury Wedding</span>
+                        <h3 class="font-display text-xl font-bold text-white">The Sovereign Royal Wedding</h3>
+                        <p class="text-slate-300 text-xs mt-1">Bali • Instalasi Kaca & Live Orchestra</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ALUR KERJA (WORKFLOW) -->
+    <section id="alur-kerja" class="relative py-24 z-10 border-t border-white/5 bg-slateDeep/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <div class="text-neonCyan text-xs font-semibold tracking-widest uppercase mb-3">Alur Kerja</div>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4">
+                    4 Tahap Presisi <span class="text-gradient-cyan">ARKANA</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">Pendekatan terstruktur untuk menjamin kelancaran acara dari ide pertama hingga laporan akhir.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-7 relative reveal">
+                    <div class="font-display text-5xl font-bold text-white/10 absolute top-4 right-5">01</div>
+                    <div class="w-12 h-12 rounded-xl bg-neonCyan/10 text-neonCyan flex items-center justify-center mb-6">
+                        <i data-lucide="message-square" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2.5">Konsultasi & Brief</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Memahami tujuan acara, target audiens, tema yang diinginkan, serta ekspektasi teknis klien secara mendalam.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-7 relative reveal">
+                    <div class="font-display text-5xl font-bold text-white/10 absolute top-4 right-5">02</div>
+                    <div class="w-12 h-12 rounded-xl bg-champagne/10 text-champagne flex items-center justify-center mb-6">
+                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2.5">Konsep & Budgeting</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Penyusunan konsep kreatif, visualisasi desain 3D, rundown awal, dan rancangan anggaran biaya yang transparan.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-7 relative reveal">
+                    <div class="font-display text-5xl font-bold text-white/10 absolute top-4 right-5">03</div>
+                    <div class="w-12 h-12 rounded-xl bg-neonCyan/10 text-neonCyan flex items-center justify-center mb-6">
+                        <i data-lucide="settings" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2.5">Persiapan & Produksi</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Koordinasi vendor, perizinan, produksi panggung, multimedia, LED videotron, dan gladi bersih menyeluruh.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-7 relative reveal">
+                    <div class="font-display text-5xl font-bold text-white/10 absolute top-4 right-5">04</div>
+                    <div class="w-12 h-12 rounded-xl bg-champagne/10 text-champagne flex items-center justify-center mb-6">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2.5">Eksekusi & Evaluasi</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Manajemen hari-H dengan dukungan tim 24/7, penyerahan dokumentasi sinematik, serta laporan evaluasi acara.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TENTANG KAMI / WHY CHOOSE US -->
+    <section id="tentang" class="relative py-24 z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative rounded-3xl overflow-hidden glass p-2 border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80"
+                             alt="Tim Produksi ARKANA EVENT"
+                             class="w-full h-[420px] object-cover rounded-2xl">
+                        <div class="absolute bottom-6 left-6 right-6 glass rounded-xl p-5 border border-white/10">
+                            <div class="text-xs text-neonCyan uppercase tracking-widest font-semibold">Komitmen Kami</div>
+                            <div class="text-white font-medium text-sm mt-1">Setiap detail dieksekusi dengan standar presisi tinggi dan dukungan penuh di seluruh Indonesia.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 reveal">
+                    <div class="text-champagne text-xs font-semibold tracking-widest uppercase mb-3">Tentang Kami</div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-6">
+                        Mengapa Memilih <span class="text-gradient-gold">ARKANA EVENT</span>?
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+                        Dengan pengalaman lebih dari satu dekade menangani ratusan acara perusahaan dan publik, kami menghadirkan ketenangan pikiran bagi Anda melalui pengelolaan end-to-end yang terintegrasi.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                            <div class="p-3 rounded-xl bg-neonCyan/10 text-neonCyan shrink-0"><i data-lucide="layers" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="text-white font-semibold text-sm">End-to-End Event Management</h3>
+                                <p class="text-slate-400 text-xs sm:text-sm mt-1">Satu pintu untuk seluruh kebutuhan acara: konsep kreatif, perizinan, venue, produksi teknis, hingga dokumentasi.</p>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                            <div class="p-3 rounded-xl bg-champagne/10 text-champagne shrink-0"><i data-lucide="users" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="text-white font-semibold text-sm">Kru Berpengalaman & Tersertifikasi</h3>
+                                <p class="text-slate-400 text-xs sm:text-sm mt-1">Show director, stage manager, dan teknisi handal yang sigap menjaga rundown tetap akurat detik demi detik.</p>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                            <div class="p-3 rounded-xl bg-neonCyan/10 text-neonCyan shrink-0"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="text-white font-semibold text-sm">Teknologi Event Modern</h3>
+                                <p class="text-slate-400 text-xs sm:text-sm mt-1">Didukung LED videotron resolusi tinggi, intelligent lighting, sound system line array, dan broadcast live streaming 4K.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT & CONSULTATION SECTION -->
+    <section id="kontak" class="relative py-24 z-10 border-t border-white/5 bg-slateDeep/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Left Column: Exact Contact Info Card -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="text-neonCyan text-xs font-semibold tracking-widest uppercase mb-3">Kontak & Konsultasi</div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-6">
+                        Mari Wujudkan <span class="text-gradient-cyan">Acara Terbaik</span> Anda
+                    </h2>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                        Hubungi kami langsung melalui WhatsApp atau isi formulir di samping untuk mendapatkan penawaran dan konsep acara sesuai kebutuhan Anda.
+                    </p>
+
+                    <div class="glass-card rounded-3xl p-7 space-y-6 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-xl glass text-neonCyan border border-neonCyan/20 shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">WhatsApp</div>
+                                <a href="https://wa.me/6281294491256" target="_blank" rel="noopener noreferrer" class="text-white font-display font-semibold text-lg hover:text-neonCyan transition-colors">
+                                    081294491256
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-xl glass text-champagne border border-champagne/20 shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Area Layanan</div>
+                                <div class="text-white font-medium text-sm sm:text-base mt-0.5">Jabodetabek & Nasional</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-xl glass text-neonCyan border border-neonCyan/20 shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Jam Operasional</div>
+                                <div class="text-white font-medium text-sm mt-0.5 leading-relaxed">
+                                    Senin – Jum'at: 09.00 – 17.00 WIB (Support 24/7 saat Event)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Consultation Form -> WhatsApp -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="consultation-form" class="glass-card rounded-3xl p-8 sm:p-10 border border-white/10 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="form-name" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Nama *</label>
+                                <input id="form-name" type="text" required placeholder="Nama lengkap Anda" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
+                            </div>
+                            <div>
+                                <label for="form-company" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Perusahaan / Instansi</label>
+                                <input id="form-company" type="text" placeholder="Nama perusahaan / instansi" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="form-email" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Email *</label>
+                                <input id="form-email" type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
+                            </div>
+                            <div>
+                                <label for="form-date" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Estimasi Tanggal</label>
+                                <input id="form-date" type="date" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="form-category" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Jenis Event *</label>
+                            <select id="form-category" required class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
+                                <option value="">Pilih Jenis Event...</option>
+                                <option value="Corporate Gala & Awarding Night">Corporate Gala & Awarding Night</option>
+                                <option value="Conference, Summit & Seminar">Conference, Summit & Seminar</option>
+                                <option value="Grand Opening & Product Launch">Grand Opening & Product Launch</option>
+                                <option value="Exhibition, Expo & Booth Design">Exhibition, Expo & Booth Design</option>
+                                <option value="Concert, Festival & Music Event">Concert, Festival & Music Event</option>
+                                <option value="Corporate Gathering & Team Building">Corporate Gathering & Team Building</option>
+                                <option value="Luxury Wedding & Engagement">Luxury Wedding & Engagement</option>
+                                <option value="Private Party & Birthday Celebration">Private Party & Birthday Celebration</option>
+                                <option value="Stage, Lighting & LED Videotron Production">Stage, Lighting & LED Videotron Production</option>
+                                <option value="Sound System & Live Streaming Broadcast">Sound System & Live Streaming Broadcast</option>
+                                <option value="Creative Concept, Branding & Decoration">Creative Concept, Branding & Decoration</option>
+                                <option value="Documentation, Photo & Cinematic Video">Documentation, Photo & Cinematic Video</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="form-message" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Pesan / Detail Kebutuhan</label>
+                            <textarea id="form-message" rows="4" placeholder="Ceritakan gambaran singkat konsep, lokasi, atau estimasi jumlah tamu..." class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-neonCyan text-obsidian font-semibold text-sm hover:scale-[1.01] transition-all duration-300 glow-cyan flex items-center justify-center gap-2">
+                            <span>Kirim Konsultasi via WhatsApp</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="relative z-10 border-t border-white/10 bg-obsidian pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div>
+                    <img src="LOGO putih with slogan.png"
+                         alt="ARKANA EVENT - Beautiful For Your Special Moment"
+                         class="h-14 w-auto object-contain logo-arkana mb-4"
+                         onerror="this.onerror=null; this.src='https://placehold.co/220x60/040508/ffffff?text=ARKANA+EVENT';">
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Arsitek pengalaman event profesional untuk kebutuhan perusahaan dan umum dengan estetika futuristik dan presisi tinggi.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-display font-semibold text-sm uppercase tracking-wider mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#beranda" class="hover:text-neonCyan transition-colors">Beranda</a></li>
+                        <li><a href="#layanan" class="hover:text-neonCyan transition-colors">Layanan</a></li>
+                        <li><a href="#portofolio" class="hover:text-neonCyan transition-colors">Portofolio</a></li>
+                        <li><a href="#alur-kerja" class="hover:text-neonCyan transition-colors">Alur Kerja</a></li>
+                        <li><a href="#tentang" class="hover:text-neonCyan transition-colors">Tentang</a></li>
+                        <li><a href="#kontak" class="hover:text-neonCyan transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Area & Operational Hours -->
+                <div>
+                    <h4 class="text-white font-display font-semibold text-sm uppercase tracking-wider mb-4">Layanan & Jam Kerja</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>
+                            <span class="block text-xs text-slate-500 uppercase">Area Layanan</span>
+                            <span class="text-slate-200">Jabodetabek & Nasional</span>
+                        </li>
+                        <li>
+                            <span class="block text-xs text-slate-500 uppercase">Jam Operasional</span>
+                            <span class="text-slate-200">Senin – Jum'at: 09.00 – 17.00 WIB (Support 24/7 saat Event)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- WhatsApp -->
+                <div>
+                    <h4 class="text-white font-display font-semibold text-sm uppercase tracking-wider mb-4">Hubungi Langsung</h4>
+                    <a href="https://wa.me/6281294491256?text=Halo%20ARKANA%20EVENT%2C%20saya%20ingin%20berkonsultasi."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 text-neonCyan font-display font-semibold text-base hover:underline">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>081294491256</span>
+                    </a>
+                    <p class="text-slate-500 text-xs mt-2">Klik untuk terhubung langsung ke WhatsApp resmi kami.</p>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <div>© 2026 ARKANA EVENT. All rights reserved.</div>
+                <div>Beautiful For Your Special Moment</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SERVICE DETAIL MODAL -->
+    <div id="service-modal" class="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="modal-panel glass-card w-full max-w-2xl rounded-3xl overflow-hidden border border-neonCyan/30 max-h-[90vh] flex flex-col">
+            <div class="relative h-56 shrink-0">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+                <button id="close-modal" aria-label="Tutup Modal" class="absolute top-4 right-4 p-2 rounded-full bg-obsidian/75 text-white hover:text-neonCyan border border-white/10 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6">
+                    <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-neonCyan/20 border border-neonCyan/40 text-neonCyan text-[10px] font-semibold uppercase tracking-widest mb-2"></span>
+                    <h3 id="modal-title" class="font-display text-2xl font-bold text-white"></h3>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-6"></p>
+                <h4 class="text-champagne font-semibold text-xs uppercase tracking-widest mb-3">Cakupan Kerja (Scope of Work):</h4>
+                <ul id="modal-scope" class="space-y-2.5 mb-8"></ul>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a id="modal-wa-btn" href="https://wa.me/6281294491256" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 py-3.5 px-6 rounded-xl bg-neonCyan text-obsidian font-semibold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Booking via WhatsApp</span>
+                    </a>
+                    <button id="modal-close-btn" class="px-6 py-3.5 rounded-xl glass border border-white/15 text-slate-300 text-sm font-medium hover:text-white transition-colors">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-24 right-6 z-[110] transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="glass border border-neonCyan/50 rounded-2xl px-5 py-3.5 shadow-2xl flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-neonCyan shrink-0"></i>
+            <div class="text-xs sm:text-sm text-white font-medium">Membuka WhatsApp dengan detail konsultasi Anda...</div>
+        </div>
+    </div>
+
+    <!-- 10. FLOATING WHATSAPP BUTTON (BOTTOM-RIGHT) -->
+    <a href="https://wa.me/6281294491256?text=Halo%20ARKANA%20EVENT%2C%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20event."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp 081294491256"
+       class="fixed bottom-6 right-6 z-[90] flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/30 hover:bg-emerald-400 hover:scale-105 transition-all duration-300">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline">081294491256</span>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const servicesData = [
+            {
+                id: 1,
+                category: 'korporat',
+                badge: 'Korporat',
+                title: 'Corporate Gala & Awarding Night',
+                desc: 'Malam penghargaan dan jamuan gala perusahaan berkelas dengan konsep elegan, tata panggung mewah, dan hiburan eksklusif.',
+                image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80',
+                scope: ['Konsep Tema Gala & Red Carpet Experience', 'Desain Trofi, Sertifikat & Stage Backdrop', 'Manajemen Rundown, MC Profesional & Hiburan', 'Tata Cahaya Dramatis & Efek Spesial', 'Hospitality Tamu VIP & Gala Dinner']
+            },
+            {
+                id: 2,
+                category: 'korporat',
+                badge: 'Korporat',
+                title: 'Conference, Summit & Seminar',
+                desc: 'Penyelenggaraan konferensi nasional/internasional, summit bisnis, dan seminar korporat dengan manajemen presisi tinggi.',
+                image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80',
+                scope: ['Sistem Registrasi Digital & QR Check-in', 'Manajemen Pembicara & Moderator', 'Audio Konferensi & Penerjemah Simultan', 'Branding Ruangan & Kit Peserta', 'Interaksi Audiens & Live Polling']
+            },
+            {
+                id: 3,
+                category: 'korporat',
+                badge: 'Korporat',
+                title: 'Grand Opening & Product Launch',
+                desc: 'Momen peresmian dan peluncuran produk yang teatrikal dan futuristik untuk memaksimalkan eksposur brand Anda.',
+                image: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80',
+                scope: ['Konsep Reveal Produk (LED/Laser/Hologram)', 'Press Conference & Media Handling', 'Experience Zone & Booth Aktivasi', 'Koordinasi KOL, Talent & Brand Ambassador', 'Produksi Video Teaser & Bumper Launching']
+            },
+            {
+                id: 4,
+                category: 'umum',
+                badge: 'Umum & Publik',
+                title: 'Exhibition, Expo & Booth Design',
+                desc: 'Pengelolaan pameran dagang, expo publik, serta desain dan konstruksi booth kustom yang menarik perhatian pengunjung.',
+                image: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=80',
+                scope: ['Layout Floorplan & Manajemen Tenant', 'Konstruksi Booth Kustom & Special Design', 'Manajemen Arus Pengunjung & Keamanan', 'Jadwal Stage Performance & Talkshow', 'Sistem Ticketing & Laporan Trafik']
+            },
+            {
+                id: 5,
+                category: 'umum',
+                badge: 'Umum & Publik',
+                title: 'Concert, Festival & Music Event',
+                desc: 'Produksi konser musik dan festival hiburan berskala besar dengan standar keamanan, audio, dan pencahayaan kelas dunia.',
+                image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80',
+                scope: ['Perizinan Acara & Koordinasi Keamanan', 'Artist Booking & Technical Rider Handling', 'Crowd Management, Barikade & Medis', 'Ticketing Online & Wristband RFID', 'Produksi Panggung Rigging Besar']
+            },
+            {
+                id: 6,
+                category: 'korporat',
+                badge: 'Korporat',
+                title: 'Corporate Gathering & Team Building',
+                desc: 'Kegiatan outing, employee gathering, dan team building interaktif untuk memperkuat sinergi serta loyalitas tim.',
+                image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80',
+                scope: ['Manajemen Venue, Hotel & Transportasi', 'Konsep Outbound & Team Building Seru', 'Games, Entertainment & Doorprize', 'Seragam/Merchandise & Dokumentasi', 'Tim Medis & Asuransi Kegiatan']
+            },
+            {
+                id: 7,
+                category: 'privat',
+                badge: 'Pernikahan & Privat',
+                title: 'Luxury Wedding & Engagement',
+                desc: 'Merancang pernikahan mewah dan prosesi pertunangan impian dengan sentuhan estetika modern dan manajemen tanpa cela.',
+                image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80',
+                scope: ['Full Wedding Planner & Day Organizer', 'Kurasi Dekorasi, Catering, MUA & Busana', 'Manajemen Keluarga & Tamu VIP', 'Live Orchestra & Acoustic Entertainment', 'Koordinasi Vendor & Technical Meeting']
+            },
+            {
+                id: 8,
+                category: 'privat',
+                badge: 'Pernikahan & Privat',
+                title: 'Private Party & Birthday Celebration',
+                desc: 'Perayaan ulang tahun, anniversary, dan pesta privat eksklusif dengan tema personal yang dirancang khusus.',
+                image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80',
+                scope: ['Konsep Tema Pesta Personal & Eksklusif', 'Styling Venue, Lighting & Lounge Area', 'DJ/Band, MC & Photobooth 360°', 'Kurasi F&B, Cake & Cocktail Bar', 'Guest List & Invitation Management']
+            },
+            {
+                id: 9,
+                category: 'produksi',
+                badge: 'Produksi & Teknologi',
+                title: 'Stage, Lighting & LED Videotron Production',
+                desc: 'Penyediaan panggung kustom, tata cahaya kinetik, dan videotron LED resolusi tinggi untuk visual acara yang spektakuler.',
+                image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=900&q=80',
+                scope: ['Desain 3D Render Panggung & Rigging', 'LED Videotron High-Res (P2.6 / P3.9)', 'Intelligent Moving Head & Laser Show', 'Flooring, Backdrop & Special Effects', 'Genset Silent & Distribusi Daya Aman']
+            },
+            {
+                id: 10,
+                category: 'produksi',
+                badge: 'Produksi & Teknologi',
+                title: 'Sound System & Live Streaming Broadcast',
+                desc: 'Kualitas audio jernih berstandar konser serta siaran langsung multi-kamera profesional ke berbagai platform digital.',
+                image: 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=900&q=80',
+                scope: ['Line Array Sound System & Digital Mixer', 'Multi-Cam Broadcast Quality (HD / 4K)', 'Integrasi Zoom, YouTube & Custom RTMP', 'Operator Teknis & Audio Engineer', 'Backup Jaringan Internet Dedicated']
+            },
+            {
+                id: 11,
+                category: 'produksi',
+                badge: 'Produksi & Teknologi',
+                title: 'Creative Concept, Branding & Decoration',
+                desc: 'Perancangan identitas visual acara, materi branding, instalasi seni, dan dekorasi tematik yang kuat.',
+                image: 'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=900&q=80',
+                scope: ['Key Visual & Identitas Grafis Event', 'Instalasi Dekorasi Modern & Tematik', 'Signage, Wayfinding & Photo Wall', 'Materi Digital & Motion Graphic', 'Produksi Merchandise & Invitation Kit']
+            },
+            {
+                id: 12,
+                category: 'produksi',
+                badge: 'Produksi & Teknologi',
+                title: 'Documentation, Photo & Cinematic Video',
+                desc: 'Tim kreatif fotografi dan videografi sinematik untuk mengabadikan setiap momen berharga dalam kualitas tinggi.',
+                image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
+                scope: ['Fotografi Editorial & Event Coverage', 'Video Aftermovie & Highlight Sinematik', 'Same-Day Edit (SDE) untuk Acara', 'Drone Aerial Photo & Video', 'Konten Reels/TikTok Real-Time']
+            }
+        ];
+
+        const servicesGrid = document.getElementById('services-grid');
+        function renderServices(filter) {
+            const filtered = filter === 'all' ? servicesData : servicesData.filter(s => s.category === filter);
+            servicesGrid.innerHTML = filtered.map(service => `
+                <article onclick="openModal(${service.id})" class="glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="${service.image}" alt="${service.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full glass border border-white/15 text-neonCyan text-[10px] font-semibold uppercase tracking-widest">
+                            ${service.badge}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="font-display text-lg font-bold text-white mb-2 group-hover:text-neonCyan transition-colors">${service.title}</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5 flex-1">${service.desc}</p>
+                        <div class="flex items-center text-xs font-semibold text-neonCyan">
+                            <span>Lihat Detail & Scope</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Category Filter Listeners
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderServices(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('service-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalScope = document.getElementById('modal-scope');
+        const modalWaBtn = document.getElementById('modal-wa-btn');
+
+        window.openModal = function(id) {
+            const service = servicesData.find(s => s.id === id);
+            if (!service) return;
+
+            modalImg.src = service.image;
+            modalImg.alt = service.title;
+            modalBadge.textContent = service.badge;
+            modalTitle.textContent = service.title;
+            modalDesc.textContent = service.desc;
+            modalScope.innerHTML = service.scope.map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-300">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-neonCyan shrink-0 mt-0.5"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            const waMsg = `Halo ARKANA EVENT, saya tertarik dengan layanan *${service.title}*. Mohon info detail dan penawarannya.`;
+            modalWaBtn.href = `https://wa.me/6281294491256?text=${encodeURIComponent(waMsg)}`;
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        };
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Consultation Form -> WhatsApp
+        const form = document.getElementById('consultation-form');
+        const toast = document.getElementById('toast');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value.trim();
+            const company = document.getElementById('form-company').value.trim() || '-';
+            const email = document.getElementById('form-email').value.trim();
+            const date = document.getElementById('form-date').value || '-';
+            const category = document.getElementById('form-category').value;
+            const message = document.getElementById('form-message').value.trim() || '-';
+
+            const waText = `Halo ARKANA EVENT, saya ingin berkonsultasi mengenai rencana acara:\n\n` +
+                `*Nama:* ${name}\n` +
+                `*Perusahaan/Instansi:* ${company}\n` +
+                `*Email:* ${email}\n` +
+                `*Jenis Event:* ${category}\n` +
+                `*Estimasi Tanggal:* ${date}\n` +
+                `*Detail Kebutuhan:* ${message}`;
+
+            toast.classList.remove('translate-y-10', 'opacity-0');
+            setTimeout(() => {
+                window.open(`https://wa.me/6281294491256?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
+                toast.classList.add('translate-y-10', 'opacity-0');
+            }, 600);
+            form.reset();
+        });
+
+        // Init
+        window.onload = function() {
+            renderServices('all');
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
